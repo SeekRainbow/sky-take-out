@@ -98,4 +98,16 @@ public class EmployeeController {
         log.info("员工列表：{}", pageResult);
         return Result.success(pageResult);
     }
+
+    /**
+     * 启用禁用员工
+     * @param status
+     * @param id
+     */
+    @PostMapping("/status/{status}")
+    @ApiOperation("启用禁用员工")
+    public Result updateStaus(@PathVariable Integer status, Long id) {
+        employeeService.updateStatus(status, id);
+        return Result.success();
+    }
 }
