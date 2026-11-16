@@ -27,6 +27,6 @@
                 and type = #{type}
             </if>
         </where>
-        order by sort asc
+        order by sort asc, update_time desc
     </select>
 </mapper>

@@ -1,5 +1,6 @@
 package com.sky.controller.admin;
 
+import com.sky.dto.CategoryDTO;
 import com.sky.dto.CategoryPageQueryDTO;
 import com.sky.result.PageResult;
 import com.sky.result.Result;
@@ -10,7 +11,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.bind.annotation.RestController;
 
 /**
  * @author Jank
@@ -43,8 +43,34 @@ public class CategoryController {
      */
     @PostMapping("status/{status}")
     @ApiOperation("更新分类状态")
-    public Result updateStatus(@PathVariable Integer status, long id) {
+    public Result updateStatus(@PathVariable Integer status,
+                               @RequestParam("id") long id) {
         categoryService.updateStatus(status, id);
         return Result.success();
     }
+
+    /**
+     * 新增分类
+     * @param categoryDTO
+     * @return
+     */
+    @PostMapping()
+    @ApiOperation("新增分类")
+    public Result addCategory(@RequestBody CategoryDTO categoryDTO) {
+        categoryService.addCategory(categoryDTO);
+        return Result.success();
+    }
+
+    /**
+     * 删除分类
+     * @param id
+     * @return
+     */
+    @DeleteMapping()
+    @ApiOperation("删除分类")
+    public Result deleteCategory(@RequestParam("id") long id) {
+        categoryService.deleteCategory(id);
+        return Result.success();
+    }
+
 }

@@ -1,5 +1,6 @@
 package com.sky.service;
 
+import com.sky.dto.CategoryDTO;
 import com.sky.dto.CategoryPageQueryDTO;
 import com.sky.result.PageResult;
 
@@ -22,4 +23,16 @@ public interface CategoryService {
      * @param id
      */
     void updateStatus(Integer status, Long id);
+
+    /**
+     * 新增分类
+     * @param categoryDTO
+     */
+    void addCategory(CategoryDTO categoryDTO);
+
+    /**
+     * 删除分类
+     * @param id
+     */
+    void deleteCategory(long id);
 }
