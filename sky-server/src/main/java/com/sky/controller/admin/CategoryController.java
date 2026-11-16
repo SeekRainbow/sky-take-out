@@ -35,4 +35,16 @@ public class CategoryController {
         PageResult pageResult = categoryService.pageQuery(categoryPageQueryDTO);
         return Result.success(pageResult);
     }
+
+    /**
+     * 更新分类状态
+     * @param status
+     * @return
+     */
+    @PostMapping("status/{status}")
+    @ApiOperation("更新分类状态")
+    public Result updateStatus(@PathVariable Integer status, long id) {
+        categoryService.updateStatus(status, id);
+        return Result.success();
+    }
 }

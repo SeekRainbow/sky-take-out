@@ -15,4 +15,11 @@ public interface CategoryService {
      * @return
      */
     PageResult pageQuery(CategoryPageQueryDTO categoryPageQueryDTO);
+
+    /**
+     * 更新分类状态
+     * @param status
+     * @param id
+     */
+    void updateStatus(Integer status, Long id);
 }
