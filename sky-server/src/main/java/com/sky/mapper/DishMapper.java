@@ -55,4 +55,12 @@ public interface DishMapper {
 
     @AutoFill(OperationType.UPDATE)
     void update(Dish dish);
+
+    /**
+     * 根据分类id查询菜品列表
+     * @param categoryId
+     * @return 菜品列表
+     */
+    @Select("SELECT * FROM dish WHERE category_id = #{categoryId} and status = 1 order by create_time desc")
+    List<Dish> list(Long categoryId);
 }
