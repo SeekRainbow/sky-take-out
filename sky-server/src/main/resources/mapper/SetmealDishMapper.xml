@@ -11,5 +11,29 @@
             (#{item.setmealId}, #{item.dishId}, #{item.name}, #{item.price}, #{item.copies})
         </foreach>
     </insert>
+    <delete id="deleteBySetmealIds">
+        delete from setmeal_dish where setmeal_id in
+        <foreach collection="ids" item="id" separator="," open="(" close=")">
+            #{id}
+        </foreach>
+    </delete>
+    <select id="queryUnableDishId" resultType="java.lang.Integer">
+        select count(*) from setmeal_dish
+        where setmeal_id = #{id} and dish_id in (
+            select id from dish where status = 0
+        )
+    </select>
+    <select id="countSetmealByDishId" resultType="java.lang.Integer">
+        select count(*) from setmeal_dish
+        where dish_id = #{id} and setmeal_id in (
+            select id from setmeal
+        )
+    </select>
+    <select id="countOnSaleSetmealByDishId" resultType="java.lang.Integer">
+        select count(*) from setmeal_dish
+        where dish_id = #{id} and setmeal_id in (
+            select id from setmeal where status = 1
+        )
+    </select>
 
 </mapper>

@@ -3,14 +3,16 @@ package com.sky.service.impl;
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
 import com.sky.constant.MessageConstant;
+import com.sky.constant.StatusConstant;
 import com.sky.dto.DishDTO;
 import com.sky.dto.DishPageQueryDTO;
 import com.sky.entity.Dish;
 import com.sky.entity.DishFlavor;
 import com.sky.exception.DeletionNotAllowedException;
+import com.sky.exception.DishUnableFailedException;
 import com.sky.mapper.DishFlavorMapper;
 import com.sky.mapper.DishMapper;
-import com.sky.mapper.SetmealMapper;
+import com.sky.mapper.SetmealDishMapper;
 import com.sky.result.PageResult;
 import com.sky.service.DishService;
 import com.sky.vo.DishVO;
@@ -35,7 +37,7 @@ public class DishServiceImpl implements DishService {
     @Autowired
     private DishFlavorMapper dishFlavorMapper;
     @Autowired
-    private SetmealMapper setmealMapper;
+    private SetmealDishMapper setmealDishMapper;
 
     @Override
     @Transactional
@@ -73,7 +75,7 @@ public class DishServiceImpl implements DishService {
                 throw new DeletionNotAllowedException(MessageConstant.DISH_ON_SALE);
             }
             // 根据id查询菜品是否关联了套餐，如果关联了，则不能删除
-            if (setmealMapper.countSetmealByDishId(id) > 0) {
+            if (setmealDishMapper.countSetmealByDishId(id) > 0) {
                 throw new DeletionNotAllowedException(MessageConstant.DISH_BE_RELATED_BY_SETMEAL);
             }
         });
@@ -126,13 +128,19 @@ public class DishServiceImpl implements DishService {
 
     @Override
     public void updateStatus(Long id, Integer status) {
-        if (dishMapper.getById(id) != null) {
-            Dish dish = Dish.builder()
-                    .id(id)
-                    .status(status)
-                    .build();
-            dishMapper.update(dish);
+        if (StatusConstant.DISABLE == status) {
+            // 如果要禁用，判断菜品是否在售
+            if (setmealDishMapper.countOnSaleSetmealByDishId(id) > 0) {
+                // 如果菜品在售，则不能禁用
+                throw new DishUnableFailedException(MessageConstant.DISH_UNABLE_FAILED);
+            }
         }
+
+        Dish dish = Dish.builder()
+                .id(id)
+                .status(status)
+                .build();
+        dishMapper.update(dish);
     }
 
     @Override
