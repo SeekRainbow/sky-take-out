@@ -43,12 +43,19 @@ public class DishServiceImpl implements DishService {
     @Override
     @Transactional
     public void saveDish(DishDTO dishDTO) {
+        // 准备菜品信息
         Dish dish = new Dish();
         BeanUtils.copyProperties(dishDTO, dish);
+        dish.setStatus(StatusConstant.DISABLE);
+
+        // 插入菜品
         dishMapper.insert(dish);
         Long dishId = dish.getId();
 
+        // 准备菜品口味信息
         List<DishFlavor> flavors = dishDTO.getFlavors();
+
+        // 插入菜品口味信息
         if (flavors != null && !flavors.isEmpty()) {
             flavors.forEach(flavor -> flavor.setDishId(dishId));
             dishFlavorMapper.insertBatch(flavors);
